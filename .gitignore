@@ -1,0 +1,8 @@
+js/config.local.js
+js/config.production.js
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+*.log

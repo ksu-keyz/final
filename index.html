@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Party Rent — головна</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="state" id="app-loading">Перевіряємо сесію…</div>
+
+  <section class="blocked-screen" id="blocked-screen" hidden>
+    <h1>⛔ Обліковий запис заблоковано</h1>
+    <p>Акаунт <b id="blocked-email"></b> не має доступу до робочих розділів.</p>
+    <p>Зверніться до адміністратора або вийдіть із системи:</p>
+    <button class="btn btn-ghost" id="blocked-logout" type="button">Вийти з системи</button>
+  </section>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        🎉 Party Rent
+        <small>облік обладнання та бронювання</small>
+      </div>
+      <div class="user-area">
+        <span id="user-email"></span>
+        <span class="badge" id="role-badge"></span>
+        <button class="btn btn-ghost" id="logout-btn" type="button">Вийти</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="profile-title">
+        <h2 id="profile-title">Налаштування профілю</h2>
+        <p id="profile-hint">Швидка зміна імені.</p>
+
+        <form id="profile-form" novalidate>
+          <div class="profile-grid">
+            <div class="field">
+              <label for="profile-name">Ім’я та прізвище</label>
+              <input id="profile-name" name="full_name" type="text" autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-primary" id="profile-save" type="submit">Зберегти</button>
+            <p class="form-error" data-profile-error aria-live="assertive"></p>
+            <p class="form-success" data-profile-success aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="catalog-section" aria-labelledby="catalog-title">
+        <div class="section-head">
+          <div>
+            <h2 id="catalog-title">Каталог обладнання</h2>
+            <p>Пошук за назвою, фільтри за категорією та доступністю.</p>
+          </div>
+          <button class="btn btn-primary" id="equipment-add-btn" type="button" hidden>Додати обладнання</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="equipment-search" type="search" placeholder="Пошук за назвою…" aria-label="Пошук за назвою">
+          <select id="equipment-category" aria-label="Фільтр за категорією">
+            <option value="all">Усі категорії</option>
+          </select>
+          <select id="equipment-availability" aria-label="Фільтр за доступністю">
+            <option value="all">Будь-яка доступність</option>
+            <option value="available">Доступне</option>
+            <option value="unavailable">Недоступне</option>
+          </select>
+        </div>
+
+        <p class="state-line" id="equipment-state" aria-live="polite">Завантаження каталогу…</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Назва</th>
+                <th>Категорія</th>
+                <th>Кількість</th>
+                <th>Стан</th>
+                <th>Дії</th>
+              </tr>
+            </thead>
+            <tbody id="equipment-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="bookings-section" aria-labelledby="bookings-title">
+        <div class="section-head">
+          <div>
+            <h2 id="bookings-title">Бронювання</h2>
+            <p id="bookings-scope">Історія ваших заявок та їхніх статусів.</p>
+          </div>
+          <button class="btn btn-primary" id="booking-add-btn" type="button">Нова заявка</button>
+        </div>
+
+        <p class="state-line" id="bookings-state" aria-live="polite">Завантаження заявок…</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Обладнання</th>
+                <th>Кількість</th>
+                <th>Дати</th>
+                <th>Статус</th>
+                <th id="bookings-user-column" hidden>Користувач</th>
+                <th>Дії</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card admin-only" id="users-section" aria-labelledby="users-title" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="users-title">Керування користувачами</h2>
+            <p>Зміна ролі та блокування профілів. Доступно лише адміністратору.</p>
+          </div>
+        </div>
+
+        <p class="state-line" id="users-state" aria-live="polite">Завантаження профілів…</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Користувач</th>
+                <th>Роль</th>
+                <th>Блокування</th>
+                <th>Дії</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="equipment-dialog">
+    <form id="equipment-form" novalidate>
+      <h2 id="equipment-dialog-title">Нове обладнання</h2>
+      <input type="hidden" name="id">
+
+      <div class="field">
+        <label for="equipment-title">Назва</label>
+        <input id="equipment-title" name="title" type="text" placeholder="Костюм \"Фея\"" required>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="equipment-category-input">Категорія</label>
+          <input id="equipment-category-input" name="category" type="text" placeholder="костюми" required>
+        </div>
+        <div class="field">
+          <label for="equipment-status">Стан</label>
+          <select id="equipment-status" name="status">
+            <option value="available">Доступне</option>
+            <option value="maintenance">Обслуговування</option>
+            <option value="retired">Списане</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="equipment-total">Загальна кількість</label>
+          <input id="equipment-total" name="total_quantity" type="number" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="equipment-available">Доступна кількість</label>
+          <input id="equipment-available" name="available_quantity" type="number" min="0" step="1" required>
+        </div>
+      </div>
+
+      <p class="form-error" data-dialog-error aria-live="assertive"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close-dialog>Скасувати</button>
+        <button class="btn btn-primary" type="submit">Зберегти</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="booking-dialog">
+    <form id="booking-form" novalidate>
+      <h2 id="booking-dialog-title">Нова заявка</h2>
+      <input type="hidden" name="id">
+
+      <div class="field">
+        <label for="booking-equipment">Обладнання</label>
+        <select id="booking-equipment" name="equipment_id" required></select>
+      </div>
+      <div class="field">
+        <label for="booking-quantity">Кількість</label>
+        <input id="booking-quantity" name="quantity" type="number" min="1" step="1" value="1" required>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="booking-from">З якої дати</label>
+          <input id="booking-from" name="reserved_from" type="date" required>
+        </div>
+        <div class="field">
+          <label for="booking-until">По яку дату</label>
+          <input id="booking-until" name="reserved_until" type="date" required>
+        </div>
+      </div>
+
+      <p class="form-error" data-dialog-error aria-live="assertive"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close-dialog>Скасувати</button>
+        <button class="btn btn-primary" type="submit">Зберегти</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

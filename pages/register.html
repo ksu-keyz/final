@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реєстрація — Party Rent</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-card">
+      <div class="brand-mark" aria-hidden="true">🎈</div>
+      <h1>Створити акаунт</h1>
+      <p class="muted">Реєстрація займе менше хвилини.</p>
+
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="full_name">Ім’я та прізвище</label>
+          <input id="full_name" name="full_name" type="text" autocomplete="name"
+                 placeholder="Іван Іваненко" aria-describedby="register-name-error" required>
+          <p class="field-error" id="register-name-error" data-error-for="full_name" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Електронна пошта</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+                 placeholder="name@example.com" aria-describedby="register-email-error" required>
+          <p class="field-error" id="register-email-error" data-error-for="email" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Пароль</label>
+          <div class="input-row">
+            <input id="password" name="password" type="password" autocomplete="new-password"
+                   placeholder="Мінімум 8 символів, літера й цифра"
+                   aria-describedby="register-password-error" required>
+            <button type="button" class="btn icon" data-toggle-password="password"
+                    aria-label="Показати пароль">👁</button>
+          </div>
+          <p class="field-error" id="register-password-error" data-error-for="password" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirm_password">Повторіть пароль</label>
+          <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password"
+                 placeholder="Ще раз той самий пароль"
+                 aria-describedby="register-confirm-error" required>
+          <p class="field-error" id="register-confirm-error" data-error-for="confirm_password" aria-live="polite"></p>
+        </div>
+
+        <p class="form-error" data-form-error aria-live="assertive"></p>
+        <button class="btn btn-primary btn-block" type="submit" data-busy-text="Створюємо…">Зареєструватися</button>
+      </form>
+
+      <div class="success-box" data-signup-success hidden>
+        Акаунт створено ✅ Якщо підтвердження пошти увімкнено, відкрийте лист на адресі
+        <b data-signup-email></b> і підтвердьте її. Після цього <a href="./login.html">увійдіть</a>.
+      </div>
+
+      <p class="auth-footer">Вже є акаунт? <a href="./login.html">Увійти</a></p>
+    </section>
+  </main>
+  <script type="module" src="../js/auth-page.js"></script>
+</body>
+</html>
